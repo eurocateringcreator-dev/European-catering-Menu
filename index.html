@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>European Catering — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #B8976A;
+    --gold-light: #D4B896;
+    --gold-dark: #8B6F4E;
+    --navy: #1B2240;
+    --cream: #FAFAF7;
+    --cream-dark: #F0EDE6;
+    --text: #2C2C2A;
+    --text-muted: #6B6860;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    background: var(--navy);
+  }
+  .logo-script {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .logo-sub {
+    font-size: 0.55rem;
+    letter-spacing: 0.38em;
+    color: rgba(212,184,150,0.55);
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+  .gold-rule { width: 40px; height: 1px; background: var(--gold); margin: 0.85rem auto; }
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: rgba(212,184,150,0.4);
+    letter-spacing: 0.04em;
+    padding: 0 1rem;
+    line-height: 1.5;
+  }
+
+  /* ── CATEGORY BUTTONS ── */
+  .cat-grid {
+    padding: 0 1rem 1rem;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+  .cat-btn {
+    position: relative;
+    border: none;
+    cursor: pointer;
+    border-radius: 3px;
+    overflow: hidden;
+    height: 90px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0;
+    background: #2A3560;
+    transition: transform 0.15s;
+  }
+  .cat-btn:active { transform: scale(0.97); }
+  .cat-btn img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+  }
+  .cat-btn-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(27,34,64,0.85) 0%, transparent 60%);
+  }
+  .cat-btn-label {
+    position: relative;
+    z-index: 2;
+    padding: 0.5rem 0.65rem;
+    width: 100%;
+  }
+  .cat-eyebrow {
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 300;
+    color: white;
+    display: block;
+    line-height: 1.1;
+  }
+  .cat-price {
+    font-size: 0.55rem;
+    color: rgba(212,184,150,0.7);
+    display: block;
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+  }
+  .cat-btn.active {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+  }
+
+  /* ── DIETARY PILLS ── */
+  .diet-row {
+    background: var(--navy);
+    padding: 0.5rem 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .diet-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(212,184,150,0.5);
+    margin-right: 0.1rem;
+  }
+  .dpill {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.07em;
+    padding: 5px 10px;
+    border: 1px solid rgba(212,184,150,0.3);
+    background: transparent;
+    cursor: pointer;
+    color: rgba(212,184,150,0.6);
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+  .dpill.on {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+  }
+
+  /* ── CONTENT PANEL ── */
+  .panel {
+    background: var(--cream);
+    min-height: 60vh;
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .panel-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+  .panel-sub {
+    font-size: 0.65rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .mcard {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.65rem;
+    border-radius: 2px;
+    transition: border-color 0.15s;
+  }
+  .mcard.feat { border-left: 3px solid var(--gold); }
+  .mcard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+  .mcard-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--navy);
+    line-height: 1.2;
+    flex: 1;
+  }
+  .mcard-price {
+    font-size: 0.62rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .mcard-desc {
+    font-size: 0.71rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 0.45rem;
+  }
+  .badges { display: flex; gap: 3px; flex-wrap: wrap; }
+  .badge {
+    font-size: 0.52rem;
+    letter-spacing: 0.07em;
+    padding: 2px 5px;
+    border: 1px solid;
+    border-radius: 1px;
+  }
+  .gf { color: #4a7a4a; border-color: #b8d8b8; }
+  .df { color: #4a6a7a; border-color: #b8ccd8; }
+  .bv { color: #7a6a4a; border-color: #d8ccb8; }
+  .vg { color: #5a7a4a; border-color: #c4d8b8; }
+  .cn { color: #7a4a4a; border-color: #d8b8b8; }
+
+  .platter-item {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.65rem;
+    border-radius: 2px;
+  }
+  .platter-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .platter-desc {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 0.5rem;
+  }
+  .platter-prices { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .platter-price-item { text-align: center; }
+  .pp-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold-dark);
+    display: block;
+  }
+  .pp-size { font-size: 0.58rem; color: var(--text-muted); }
+
+  .empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  /* ── CTA ── */
+  .cta-block {
+    background: var(--navy);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .cta-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    font-style: italic;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    background: transparent;
+    cursor: pointer;
+  }
+  .cta-btn:hover { background: var(--gold); color: var(--navy); }
+
+  footer {
+    background: var(--navy);
+    text-align: center;
+    padding: 1.5rem 1rem 2rem;
+    font-size: 0.6rem;
+    color: rgba(212,184,150,0.35);
+    letter-spacing: 0.05em;
+    line-height: 2;
+    border-top: 1px solid rgba(212,184,150,0.1);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-script">European</div>
+  <div class="logo-sub">C &middot; A &middot; T &middot; E &middot; R &middot; I &middot; N &middot; G</div>
+  <div class="gold-rule"></div>
+  <div class="tagline">&ldquo;There is no sincerer love than the love of food&rdquo;</div>
+</div>
+
+<!-- CATEGORY GRID -->
+<div class="cat-grid">
+  <button class="cat-btn active" onclick="setCat('canapes',this)">
+    <!-- REPLACE with your own canapé photography -->
+    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Canapés">
+    <div class="cat-btn-overlay"></div>
+    <div class="cat-btn-label">
+      <span class="cat-eyebrow">Cocktail</span>
+      <span class="cat-name">Canapés</span>
+      <span class="cat-price">from $3.90 pp</span>
+    </div>
+  </button>
+  <button class="cat-btn" onclick="setCat('buffet',this)">
+    <!-- REPLACE with your own buffet photography -->
+    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=400&q=80" alt="Buffet">
+    <div class="cat-btn-overlay"></div>
+    <div class="cat-btn-label">
+      <span class="cat-eyebrow">Hot &amp; Cold</span>
+      <span class="cat-name">Buffet</span>
+      <span class="cat-price">from $38 pp</span>
+    </div>
+  </button>
+  <button class="cat-btn" onclick="setCat('fork',this)">
+    <!-- REPLACE with your own fork dish photography -->
+    <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400&q=80" alt="Fork Dishes">
+    <div class="cat-btn-overlay"></div>
+    <div class="cat-btn-label">
+      <span class="cat-eyebrow">Plated</span>
+      <span class="cat-name">Fork Dishes</span>
+      <span class="cat-price">from $8 pp</span>
+    </div>
+  </button>
+  <button class="cat-btn" onclick="setCat('theatre',this)">
+    <!-- REPLACE with your own food theatre photography -->
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Food Theatre">
+    <div class="cat-btn-overlay"></div>
+    <div class="cat-btn-label">
+      <span class="cat-eyebrow">Live Stations</span>
+      <span class="cat-name">Food Theatre</span>
+      <span class="cat-price">from $8 pp</span>
+    </div>
+  </button>
+  <button class="cat-btn" onclick="setCat('platters',this)" style="grid-column:1/-1;height:80px;">
+    <!-- REPLACE with your own charcuterie/platter photography -->
+    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80" alt="Platters">
+    <div class="cat-btn-overlay"></div>
+    <div class="cat-btn-label">
+      <span class="cat-eyebrow">Shared</span>
+      <span class="cat-name">Platters &amp; Boards</span>
+      <span class="cat-price">Cheese · Antipasto · Charcuterie</span>
+    </div>
+  </button>
+</div>
+
+<!-- DIETARY FILTER -->
+<div class="diet-row">
+  <span class="diet-label">Dietary</span>
+  <button class="dpill" id="dp-GF" onclick="toggleD('GF')">GF</button>
+  <button class="dpill" id="dp-DF" onclick="toggleD('DF')">DF</button>
+  <button class="dpill" id="dp-V" onclick="toggleD('V')">V</button>
+  <button class="dpill" id="dp-VG" onclick="toggleD('VG')">VG</button>
+</div>
+
+<!-- CONTENT PANEL -->
+<div class="panel" id="panel">
+  <div class="panel-title" id="panel-title">Canapés &amp; Fork Dishes</div>
+  <div class="panel-sub" id="panel-sub">Cold · Warm · Delivery · from $3.90 per person per selection</div>
+  <div id="panel-content"></div>
+</div>
+
+<!-- CTA -->
+<div class="cta-block">
+  <div class="cta-text">Ready to plan your event?<br>We&rsquo;d love to hear from you.</div>
+  <!-- REPLACE href with your actual contact/enquiry URL -->
+  <a class="cta-btn" href="mailto:info@europeancatering.com.au">Get in Touch</a>
+</div>
+
+<footer>
+  All prices per person &middot; Food only &middot; Excludes GST<br>
+  <strong style="color:rgba(212,184,150,0.5)">GF</strong> Gluten Free &nbsp;&middot;&nbsp;
+  <strong style="color:rgba(212,184,150,0.5)">DF</strong> Dairy Free &nbsp;&middot;&nbsp;
+  <strong style="color:rgba(212,184,150,0.5)">V</strong> Vegetarian &nbsp;&middot;&nbsp;
+  <strong style="color:rgba(212,184,150,0.5)">VG</strong> Vegan<br>
+  &copy; European Catering &mdash; Awards for Excellence 2019
+</footer>
+
+<script>
+const panels = {
+  canapes: {
+    title: "Canapés &amp; Fork Dishes",
+    sub: "Cold · Warm · Delivery · from $3.90 per person per selection",
+    items: [
+      { name:"Cold Canapés", desc:"Alaskan snow crab roulade · Seared salmon, sesame & wasabi avocado · Wagyu beef tataki, crispy sushi rice · Scallop ceviche, corn tostada · Natural Sydney rock oysters · Poached lobster & shrimp tartlet, black caviar", diet:["GF","DF"], price:"$3.90 pp" },
+      { name:"Warm Canapés", desc:"Tempura Balmain bugs, wasabi & sake mayo · 24-hour sous-vide pork belly, Thai caramel · Seared scallops, pickled daikon, miso · Angus beef fillet & speck roulade, modern béarnaise · Korean fried chicken, honey butter · Peking duck, cucumber, mandarin sauce", diet:["GF","DF"], price:"$3.90 pp" },
+      { name:"Vegetarian Selection", desc:"Forest mushrooms, leek & Gruyere tartlet · Caramelised onion, Gorgonzola tartlet, truffle oil · Tomato tart tatin, mascarpone, balsamic caramel · Polenta & Parmesan, spring vegetables · Twice baked 3 cheese & herb soufflé", diet:["V","GF"], price:"$3.90 pp" },
+      { name:"Vegan & Plant-Based", desc:"BBQ oyster mushroom skewers, avocado & lime · Szechuan eggplant spring rolls, chilli dip · Vietnamese rice paper rolls, hoisin & peanut · Miso glazed King Brown mushroom, wakame", diet:["VG","DF","GF"], price:"$3.90 pp" },
+      { name:"Crowd Favourites", desc:"Wagyu beef burger, onion jam, truffle mayo · Slow roasted pork brioche slider · Thai chicken sates, peanut sauce · Lamb kofta, garlic sauce · Roasted pumpkin & feta pizza", diet:["DF","GF"], price:"$3.90 pp", feat:true },
+      { name:"Delivery Canapés", desc:"Buckwheat blinis, ocean trout, crème fraîche, salmon caviar · Wagyu tataki, crispy sushi rice · Kale & broccoli frittata, goat's curd · Smoked duck breast, walnut baguette", diet:["GF","DF"], price:"$4.20 pp" },
+    ]
+  },
+  buffet: {
+    title: "Buffet Menus",
+    sub: "Hot & Cold packages · from $38.00 per person",
+    items: [
+      { name:"Buffet Menu 1", desc:"Pan seared salmon, garlic yoghurt · Slow cooked beef cheeks, bacon, gremolata · Lemon & thyme free range chicken · Spinach, olive & cheese Burek · Caprese salad · Potato gratin, Gruyere · Dessert buffet", diet:["GF","DF"], price:"from $42 pp", feat:true },
+      { name:"Buffet Menu 2", desc:"Hot smoked ocean trout, carrot hummus · Glazed leg of lamb, romesco · Mediterranean baked chicken · Eggplant parmigiana · Mac & cheese · Panzanella salad · Australian & imported cheeses", diet:["GF","DF","V"], price:"from $52 pp" },
+      { name:"Cold Buffet Menu 1", desc:"Angus beef sirloin, lime crema · Assorted sushi, Nigiri & maki rolls · Grilled free-range chicken, basil & lemon · Spanish omelette · Smoked salmon, avocado cream, finger lime", diet:["GF","DF","V"], price:"from $38 pp" },
+      { name:"Cold Buffet Menu 2", desc:"Smoked & glazed chicken breast, avocado purée · Tuna, spicy mandarin oil · Char sui pork, Asian greens · Braised eggplant, miso · Optional: King prawns, rock oysters, sea scallops", diet:["GF","DF"], price:"from $48 pp" },
+      { name:"Sharing Menu", desc:"Selection of canapés · Slow roasted lamb shoulder, chimichurri · Pan fried barramundi, salsa verde · Whole roast pork belly · Umami butter scallops · Seasonal salads & sides", diet:["GF","DF"], price:"from $55–65 pp" },
+      { name:"Dessert Buffet", desc:"Three berry frangipane tartlet · Belgian chocolate crème brûlée · Passionfruit pavlova roulade · Classic tiramisu · Vanilla panna cotta · Traditional cannoli · Australian & European cheeses", diet:["GF","V"], price:"from $12 pp", feat:true },
+    ]
+  },
+  fork: {
+    title: "Fork Dishes",
+    sub: "Plated selections · from $8.00 per person per selection",
+    items: [
+      { name:"Pan Fried Ocean Trout", desc:"Truffle oil mash, green asparagus, tarragon beurre blanc", diet:["GF"], price:"$11.50 pp", feat:true },
+      { name:"Wagyu Beef", desc:"Five spiced braised soy beef cheeks, wasabi mash · Wagyu braised beef, black bean sauce, sweet potato mash", diet:["GF","DF"], price:"$10.50 pp" },
+      { name:"Taste of the Middle East", desc:"Egyptian chicken tagine, chermoula · 12-hour braised lamb shoulder, dates & sumac · Charred broccoli, hazelnut & fetta crumble (VG)", diet:["GF","DF","VG"], price:"$8.50–10.50 pp" },
+      { name:"European Delicacies", desc:"Milk fed veal shavings, creamy porcini mushroom sauce, homemade saffron spaetzle", diet:["GF"], price:"$10.50 pp" },
+      { name:"Risotto", desc:"Roasted prawn risotto, salsa verde · Mushroom & truffle, Parmesan shavings, truffle oil (V)", diet:["GF","V"], price:"$8.50 pp" },
+      { name:"Pasta & Gnocchi", desc:"Slow cooked beef & tomato ravioli · Quattro formaggi ravioli (V) · Gnocchi, red wine braised beef cheeks, gremolata", diet:["V"], price:"$8.50 pp" },
+    ]
+  },
+  theatre: {
+    title: "Food Theatre",
+    sub: "Live interactive stations · from $8.00 per person per selection",
+    items: [
+      { name:"Slider Bar", desc:"Smoked wagyu brisket, Carolina BBQ · Aged wagyu smash burger · Korean fried chicken, gochujang · Cuban pork, Swiss cheese · Eggplant, salsa verde (VG)", diet:["DF","VG"], price:"$8.00 pp", feat:true },
+      { name:"Charcoal Grill", desc:"Wagyu skewers, honey hoisin · Yogurt-marinated chicken · Garlic & thyme lamb cutlets · Tiger prawns, nam jim · Roasted celeriac (VG) · 5 signature sauces", diet:["GF","DF","VG"], price:"from $18 pp", feat:true },
+      { name:"Paella Station", desc:"Fresh seafood, saffron, paprika, chorizo, chicken. Seafood-only option available. Gluten free.", diet:["GF","DF"], price:"$9.50–12.50 pp" },
+      { name:"Sushi Boat", desc:"Teriyaki chicken · Tuna & salmon nigiri · Tofu (VG) · Urmaki salmon & avocado inside-out. 3 items per person.", diet:["GF","DF","VG"], price:"$12.00 pp" },
+      { name:"Taco Bar", desc:"Grilled chicken, tomato salsa, corn · White fish, jalapeño, red cabbage · Sweet potato, honey, lime, black bean (V)", diet:["V"], price:"$8.00 pp" },
+      { name:"Pizzeria", desc:"Chilli prawn, rocket, mascarpone · Pepperoni, hot honey, Stracciatella · Margherita, buffalo mozzarella (V). 2 slices per person.", diet:["V"], price:"$9.00 pp" },
+      { name:"Yum Cha Station", desc:"Gow gees · BBQ pork buns · Dim Sims · Prawn dumplings · Eggplant spring rolls · Duck pancakes, hoisin. Min. 30 guests.", diet:["DF"], price:"$12.00 pp" },
+      { name:"Smoked American BBQ", desc:"16-hr Texas Wagyu brisket · Bangalow pulled pork · Texas hot-link sausages · Cherry smoked chicken · Potato & egg salad, coleslaw. Min. 30 guests.", diet:["GF","DF"], price:"from $32 pp" },
+    ]
+  },
+  platters: {
+    title: "Platters & Boards",
+    sub: "Shared · perfect for pre-dinner or grazing",
+    items: null,
+    platters: [
+      { name:"Cheese Board", desc:"Warrnambool Cheddar · Udder Delights Brie · Heysen Blue · Friuli Venezia Montassio · Quince paste, Kakadu apple relish, dried apricot, mixed nuts, grapes & lavoche", prices:[["$140","15–20 pax"],["$210","20–30 pax"]] },
+      { name:"Antipasto Platter", desc:"Marinated olives, artichoke, chargrilled eggplant & zucchini, mushrooms à la Grecque, fire roast capsicum, marinated feta & bocconcini · Sonoma sourdough, Pepe Saya butter", prices:[["$95","15–20 pax"],["$155","20–30 pax"]] },
+      { name:"Charcuterie Board", desc:"Air dried beef, Soppressata, double smoked Bangalow ham, Jamon Serrano, Mortadella, Coppa & chorizo, pickles, bush tomato chutney · Sonoma sourdough, Pepe Saya butter", prices:[["$160","15–20 pax"],["$230","20–30 pax"],["$380","30–50 pax"]] },
+    ]
+  }
+};
+
+let curCat = 'canapes';
+let diets = [];
+
+function badge(d) {
+  const m = { GF:['gf','GF'], DF:['df','DF'], V:['bv','V'], VG:['vg','VG'], CN:['cn','CN'] };
+  return d.map(x => m[x] ? `<span class="badge ${m[x][0]}">${m[x][1]}</span>` : '').join('');
+}
+function matches(item) {
+  return !diets.length || diets.every(d => item.diet.includes(d));
+}
+
+function renderPanel() {
+  const p = panels[curCat];
+  document.getElementById('panel-title').innerHTML = p.title;
+  document.getElementById('panel-sub').textContent = p.sub;
+
+  const el = document.getElementById('panel-content');
+
+  if (curCat === 'platters') {
+    el.innerHTML = p.platters.map(pl => `
+      <div class="platter-item">
+        <div class="platter-name">${pl.name}</div>
+        <div class="platter-desc">${pl.desc}</div>
+        <div class="platter-prices">
+          ${pl.prices.map(pr => `
+            <div class="platter-price-item">
+              <span class="pp-val">${pr[0]}</span>
+              <span class="pp-size">${pr[1]}</span>
+            </div>`).join('')}
+        </div>
+      </div>`).join('');
+    return;
+  }
+
+  const filtered = p.items.filter(matches);
+  if (!filtered.length) {
+    el.innerHTML = '<div class="empty">No items match the selected dietary filters.</div>';
+    return;
+  }
+  el.innerHTML = filtered.map(i => `
+    <div class="mcard${i.feat ? ' feat' : ''}">
+      <div class="mcard-header">
+        <div class="mcard-name">${i.name}</div>
+        <div class="mcard-price">${i.price || ''}</div>
+      </div>
+      <div class="mcard-desc">${i.desc}</div>
+      <div class="badges">${badge(i.diet)}</div>
+    </div>`).join('');
+}
+
+function setCat(c, btn) {
+  curCat = c;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPanel();
+  document.getElementById('panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleD(d) {
+  const i = diets.indexOf(d);
+  if (i > -1) diets.splice(i, 1); else diets.push(d);
+  document.getElementById('dp-' + d).classList.toggle('on', diets.includes(d));
+  renderPanel();
+}
+
+renderPanel();
+</script>
+</body>
+</html>
